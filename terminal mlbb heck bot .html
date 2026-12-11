@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf7ff">
+<title>MOONTON Key Portal</title>
+<style>
+:root{
+  --blue:#168de0;
+  --sky:#6bcaff;
+  --navy:#103d70;
+  --ink:#1c4363;
+  --muted:#6f8ea3;
+  --line:#d8ecfa;
+  --white:#fff;
+  --radius:16px;
+  --gold:#f0bd28;
+  --gold-light:#ffe58a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  color:var(--ink);
+  font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(140% 55% at 50% 0,#def3ff 0%,#f6fcff 48%,#edf8ff 100%) fixed;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top{
+  max-width:520px;margin:0 auto;padding:9px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{
+  display:flex;align-items:center;gap:8px;text-decoration:none;
+  color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.7px;
+}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{color:var(--blue)}
+nav{display:flex;gap:6px}
+nav a{
+  font-size:11.5px;font-weight:700;color:#2a6b9c;text-decoration:none;
+  padding:6px 10px;border-radius:20px;background:#eef8ff;border:1px solid var(--line);
+  transition:.18s;
+}
+nav a:active{background:#dcefff}
+
+/* ---------- Layout ---------- */
+main{
+  max-width:520px;margin:0 auto;padding:14px 14px 44px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;
+  box-shadow:0 6px 20px rgba(80,150,200,.07);
+}
+h2{
+  margin:0 0 12px;font-size:13.5px;font-weight:800;color:var(--navy);
+  display:flex;align-items:center;gap:8px;letter-spacing:.2px;
+}
+h2::before{
+  content:"";width:3px;height:14px;border-radius:3px;
+  background:linear-gradient(180deg,var(--sky),var(--blue));flex:none;
+}
+
+/* ---------- Hero ---------- */
+.hero{display:flex;align-items:center;gap:14px;padding:16px}
+.hero-txt{min-width:0}
+.hero .robot{width:76px;height:76px;flex:none}
+h1{margin:0 0 5px;font-size:18.5px;line-height:1.22;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+h1 span{color:var(--blue)}
+.hero p{margin:0 0 9px;font-size:12.5px;color:var(--muted)}
+.status{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+  color:#137a5c;background:#eafaf3;border:1px solid #c8efdd;
+  padding:4px 9px;border-radius:20px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#22c07d;box-shadow:0 0 0 3px rgba(34,192,125,.16)}
+
+/* ---------- Tier list ---------- */
+.tiers{display:grid;gap:9px}
+.tier{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border:1px solid var(--line);border-radius:13px;
+  background:linear-gradient(180deg,#fcfeff,#f3faff);
+}
+.tier h3{margin:0;font-size:13.5px;font-weight:700;color:var(--navy)}
+.tier small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted)}
+.tact{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.price{font-size:13.5px;font-weight:800;color:var(--blue);white-space:nowrap}
+.buy{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #bfe4fa;background:#fff;color:var(--blue);
+  font:inherit;font-size:11.5px;font-weight:700;padding:5px 13px;
+  border-radius:8px;cursor:pointer;text-decoration:none;transition:.15s;
+}
+.buy:active{background:#eaf7ff;transform:translateY(1px)}
+
+/* ---------- Form ---------- */
+label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:0 0 6px}
+input{
+  width:100%;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);
+  background:#fbfeff;border:1px solid #cfe9fa;border-radius:11px;outline:none;
+  transition:.18s;
+}
+input::placeholder{color:#a8c3d4}
+input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(22,141,224,.13)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:12px;border:0;border-radius:11px;
+  background:linear-gradient(135deg,#168de0,#5ec6fb);color:#fff;
+  font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  text-decoration:none;transition:.18s;box-shadow:0 6px 16px rgba(22,141,224,.24);
+}
+.btn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(22,141,224,.24)}
+.btn:disabled{opacity:.65;cursor:default;transform:none}
+.btn svg{width:16px;height:16px;flex:none}
+.form-btn{margin-top:14px}
+.btn-ghost{
+  background:#fff;color:var(--blue);border:1px solid #bfe4fa;
+  box-shadow:none;
+}
+.btn-ghost:active{background:#eaf7ff}
+
+/* ---------- Loader (kuning) ---------- */
+.loader-wrap{
+  display:none;height:9px;border-radius:20px;background:#fdf4d6;
+  overflow:hidden;margin-top:14px;border:1px solid #f7e6a8;
+}
+.loader-wrap.on{display:block}
+.loader{
+  height:100%;width:0;border-radius:20px;
+  background:linear-gradient(90deg,#f0bd28,#ffe58a,#f0bd28);
+  background-size:200% 100%;
+  box-shadow:0 0 12px #ffd84d;
+  transition:width .12s linear;
+  animation:goldShine 1.1s linear infinite;
+}
+@keyframes goldShine{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+.output{margin-top:10px;font-size:12px;color:#1676b8;min-height:16px}
+.output.ok{color:#0e9d63;font-weight:700}
+.output.err{color:#d5483f;font-weight:700}
+.note{
+  margin-top:12px;padding:9px 11px;font-size:11.5px;line-height:1.5;
+  color:#5c7c92;background:#f4faff;border-left:3px solid var(--sky);border-radius:6px;
+}
+
+/* ---------- Success page ---------- */
+.success-page{
+  display:none;
+  flex-direction:column;align-items:center;text-align:center;
+  padding:22px 16px 18px;gap:12px;
+}
+.success-page.on{display:flex}
+.success-icon{
+  width:66px;height:66px;border-radius:50%;
+  background:linear-gradient(135deg,#22c07d,#6ee7b7);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(34,192,125,.3);
+  animation:pop .35s ease-out;
+}
+@keyframes pop{
+  0%{transform:scale(.4);opacity:0}
+  70%{transform:scale(1.08)}
+  100%{transform:scale(1);opacity:1}
+}
+.success-icon svg{width:34px;height:34px;stroke:#fff;stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.success-page h3{margin:0;font-size:17px;color:var(--navy);font-weight:800}
+.success-page p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.session-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;color:#8a6500;
+  background:#fff8e1;border:1px solid #f5e2a1;
+  padding:5px 12px;border-radius:20px;margin-top:2px;
+}
+.session-badge .pulse{
+  width:7px;height:7px;border-radius:50%;background:#f0bd28;
+  animation:pulseDot 1.4s infinite;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(.75)}
+}
+
+/* ---------- QR ---------- */
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr{
+  width:186px;height:186px;padding:8px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 6px 18px rgba(80,150,200,.10);
+}
+.qr-cap{font-size:11.5px;color:var(--muted);text-align:center;margin:0}
+
+/* ---------- Footer ---------- */
+footer{
+  max-width:520px;margin:0 auto;padding:6px 16px 30px;
+  text-align:center;font-size:11.5px;color:#8ba9bd;
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;z-index:60;
+  transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;
+  padding:9px 18px;border-radius:22px;white-space:nowrap;
+  box-shadow:0 10px 24px rgba(16,61,112,.28);
+  transition:opacity .25s,transform .25s;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- WhatsApp Float ---------- */
+.wa-float{
+  position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:50;width:52px;height:52px;border-radius:50%;
+  background:#25d366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(37,211,102,.4);transition:.2s;
+}
+.wa-float:active{transform:scale(.94)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6bcaff"/><stop offset="1" stop-color="#168de0"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+        <path d="M16 6.5v3.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <rect x="7.5" y="11" width="17" height="12.5" rx="5.5" fill="#fff" opacity=".95"/>
+        <circle cx="13" cy="17.2" r="1.9" fill="#168de0"/>
+        <circle cx="19" cy="17.2" r="1.9" fill="#168de0"/>
+      </svg>
+      <span>MOONTON <b>Key</b></span>
+    </a>
+    <nav>
+      <a href="#harga">Harga</a>
+      <a href="#akses">Akses</a>
+      <a href="#qr">QR</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="card hero">
+    <div class="hero-txt">
+      <h1>Portal Key <span>MOONTON</span></h1>
+      <p>Akses key cepat, aman, dan otomatis.</p>
+      <span class="status"><span class="dot"></span>Server online</span>
+    </div>
+    <svg class="robot" viewBox="0 0 120 120" role="img" aria-label="Robot MOONTON">
+      <defs>
+        <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#168de0"/>
+        </linearGradient>
+        <linearGradient id="rbHead" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcefff"/>
+        </linearGradient>
+      </defs>
+      <line x1="60" y1="15" x2="60" y2="27" stroke="#168de0" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="11" r="5" fill="#6bcaff"/>
+      <rect x="10" y="46" width="10" height="22" rx="5" fill="#a9dcfa"/>
+      <rect x="100" y="46" width="10" height="22" rx="5" fill="#a9dcfa"/>
+      <rect x="20" y="27" width="80" height="58" rx="20" fill="url(#rbHead)" stroke="#b9e2fb" stroke-width="2"/>
+      <rect x="30" y="39" width="60" height="34" rx="14" fill="#e9f7ff"/>
+      <circle cx="48" cy="55" r="6" fill="#168de0"/>
+      <circle cx="72" cy="55" r="6" fill="#168de0"/>
+      <path d="M52 63.5q8 6 16 0" stroke="#6bcaff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="34" y="89" width="52" height="22" rx="11" fill="url(#rbBody)"/>
+    </svg>
+  </section>
+
+  <!-- HARGA -->
+  <section class="card" id="harga">
+    <h2>Pilihan Paket</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div>
+          <h3>Starter</h3>
+          <small>paket umum 60% berhasil</small>
+        </div>
+        <div class="tact">
+          <span class="price">Rp 15.000</span>
+          <a class="buy" target="_blank" rel="noopener"
+             href="https://wa.me/6283173687437?text=Halo%20admin%20MOONTON%20Key%2C%20saya%20mau%20pesan%20paket%20Starter%20(Rp%2015.000).">
+             Pilih
+          </a>
+        </div>
+      </div>
+      <div class="tier">
+        <div>
+          <h3>Pro</h3>
+          <small>paket standart 80% berhasil</small>
+        </div>
+        <div class="tact">
+          <span class="price">Rp 30.000</span>
+          <a class="buy" target="_blank" rel="noopener"
+             href="https://wa.me/6283173687437?text=Halo%20admin%20MOONTON%20Key%2C%20saya%20mau%20pesan%20paket%20Pro%20(Rp%2030.000).">
+             Pilih
+          </a>
+        </div>
+      </div>
+      <div class="tier">
+        <div>
+          <h3>Elite</h3>
+          <small>paket promium 100% berhasil</small>
+        </div>
+        <div class="tact">
+          <span class="price">Rp 40.000</span>
+          <a class="buy" target="_blank" rel="noopener"
+             href="https://wa.me/6283173687437?text=Halo%20admin%20MOONTON%20Key%2C%20saya%20mau%20pesan%20paket%20Elite%20(Rp%2040.000).">
+             Pilih
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="note">Harga sudah termasuk akses portal. Key dikirim otomatis setelah pembayaran terverifikasi.</div>
+  </section>
+
+  <!-- AKSES -->
+  <section class="card" id="akses">
+    <h2>Masukkan Key</h2>
+
+    <!-- Form -->
+    <form id="keyForm" novalidate>
+      <label for="key">Key akses</label>
+      <input id="key" name="key" type="text" inputmode="text" autocomplete="off"
+             spellcheck="false" placeholder="Contoh: MNTN-XXXX-XXXX">
+      <button class="btn form-btn" id="submitBtn" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h13"/><path d="M12 5l7 7-7 7"/>
+        </svg>
+        Verifikasi Key
+      </button>
+      <div class="loader-wrap" id="loaderWrap"><div class="loader" id="loader"></div></div>
+      <div class="output" id="output" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- Success page -->
+    <div class="success-page" id="successPage">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="4 12.5 10 18.5 20 6.5"/>
+        </svg>
+      </div>
+      <h3>Key Berhasil Diverifikasi</h3>
+      <p>Akses Anda sudah aktif. Nikmati layanan MOONTON Key Portal.</p>
+      <span class="session-badge"><span class="pulse"></span>Sesi aktif</span>
+      <button class="btn btn-ghost" id="nextBtn" type="button" style="margin-top:6px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <a href="Halaman1.html"class=tombol">Pemulihan akun Monton</a>
+      </button>
+    </div>
+
+    <div class="note">Jangan bagikan key ke orang lain. Satu key hanya untuk satu perangkat.</div>
+  </section>
+
+  <!-- QR -->
+  <section class="card" id="qr">
+    <h2>Kode QR</h2>
+    <div class="qr-box">
+      <img id="qrImg" class="qr" alt="Kode QR MOONTON"
+           src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&color=103d70&bgcolor=ffffff&data=MOONTON-KEY-PORTAL">
+      <p class="qr-cap">Scan atau simpan kode QR ini untuk akses cepat.</p>
+      <button class="btn" id="qrBtn" type="button" onclick="downloadQR()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/>
+        </svg>
+        <span>Download Kode QR</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 MOONTON Key Portal · Semua hak dilindungi.</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" target="_blank" rel="noopener" aria-label="Hubungi via WhatsApp"
+   href="https://wa.me/6283173687437?text=Halo%20admin%20MOONTON%20Key%2C%20saya%20ingin%20bertanya.">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.03c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.57.12-.17.25-.66.81-.81.97-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.3.37-.45.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.57-1.38-.78-1.89-.21-.5-.42-.43-.57-.44l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/>
+  </svg>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2400);
+}
+
+/* ---------- Hidden session timer ---------- */
+let sessionTimer = null;
+const SESSION_MS = 5 * 60 * 1000; // 5 menit (disembunyikan)
+
+const form        = document.getElementById('keyForm');
+const input       = document.getElementById('key');
+const submit      = document.getElementById('submitBtn');
+const wrap        = document.getElementById('loaderWrap');
+const bar         = document.getElementById('loader');
+const out         = document.getElementById('output');
+const successPage = document.getElementById('successPage');
+const backBtn     = document.getElementById('backBtn');
+
+function endSession() {
+  clearTimeout(sessionTimer);
+  sessionTimer = null;
+  input.value = '';
+  out.textContent = '';
+  out.className = 'output';
+  showForm();
+  toast('Sesi berakhir. Silakan verifikasi ulang.');
+}
+
+function showSuccess(){
+  form.style.display = 'none';
+  successPage.classList.add('on');
+  successPage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showForm(){
+  successPage.classList.remove('on');
+  form.style.display = '';
+}
+
+/* ---------- Daftar 30 key valid (disembunyikan) ---------- */
+const VALID_KEYS = [
+  "MNTN-A1B2-C3D4",
+  "MNTN-E5F6-G7H8",
+  "MNTN-J9K1-L2M3",
+  "MNTN-N4P5-Q6R7",
+  "MNTN-S8T9-U1V2",
+  "MNTN-W3X4-Y5Z6",
+  "MNTN-A7B8-C9D1",
+  "MNTN-E2F3-G4H5",
+  "MNTN-J6K7-L8M9",
+  "MNTN-N1P2-Q3R4",
+  "MNTN-S5T6-U7V8",
+  "MNTN-W9X1-Y2Z3",
+  "MNTN-A4B5-C6D7",
+  "MNTN-E8F9-G1H2",
+  "MNTN-J3K4-L5M6",
+  "MNTN-N7P8-Q9R1",
+  "MNTN-S2T3-U4V5",
+  "MNTN-W6X7-Y8Z9",
+  "MNTN-A1C3-E5G7",
+  "MNTN-B2D4-F6H8",
+  "MNTN-J1K3-L5M7",
+  "MNTN-N9P2-Q4R6",
+  "MNTN-S1T3-U5V7",
+  "MNTN-W9X2-Y4Z6",
+  "MNTN-A8B6-C4D2",
+  "MNTN-E9F7-G5H3",
+  "MNTN-J2K4-L6M8",
+  "MNTN-N1P3-Q5R7",
+  "MNTN-S9T7-U5V3",
+  "MNTN-W8X6-Y4Z2"
+];
+
+const VALID_KEY_SET = new Set(VALID_KEYS.map(k => k.toUpperCase()));
+
+function isValidKey(raw){
+  const normalized = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  return VALID_KEY_SET.has(normalized);
+}
+
+/* ---------- Verifikasi key ---------- */
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const value = input.value.trim();
+
+  if (!value) {
+    out.className = 'output err';
+    out.textContent = 'Masukkan key terlebih dahulu.';
+    input.focus();
+    return;
+  }
+
+  submit.disabled = true;
+  wrap.classList.add('on');
+  bar.style.width = '0%';
+  out.className = 'output';
+  out.textContent = 'Memverifikasi key…';
+
+  let progress = 0;
+  const timer = setInterval(() => {
+    progress = Math.min(100, progress + Math.random() * 16 + 7);
+    bar.style.width = progress + '%';
+
+    if (progress >= 100) {
+      clearInterval(timer);
+      submit.disabled = false;
+      setTimeout(() => {
+        wrap.classList.remove('on');
+        bar.style.width = '0%';
+      }, 700);
+
+      if (isValidKey(value)) {
+        out.className = 'output ok';
+        out.textContent = '✓ Key valid. Akses aktif.';
+        toast('Key berhasil diverifikasi');
+
+        /* Sesi tersembunyi 5 menit */
+        clearTimeout(sessionTimer);
+        sessionTimer = setTimeout(endSession, SESSION_MS);
+
+        /* Tampilkan halaman sukses */
+        setTimeout(showSuccess, 450);
+      } else {
+        out.className = 'output err';
+        out.textContent = '✕ Key tidak valid. Periksa kembali.';
+      }
+    }
+  }, 170);
+});
+
+/* ---------- Tombol Kembali ---------- */
+backBtn.addEventListener('click', function(){
+  showForm();
+  input.focus();
+});
+
+/* ---------- Download QR ---------- */
+async function downloadQR(){
+  const img   = document.getElementById('qrImg');
+  const btn   = document.getElementById('qrBtn');
+  const label = btn.querySelector('span');
+  const original = label.textContent;
+
+  btn.disabled = true;
+  label.textContent = 'Menyiapkan…';
+
+  try {
+    const res = await fetch(img.src, { mode: 'cors', cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = 'moonton-qr-' + Date.now() + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+    toast('Kode QR berhasil diunduh');
+  } catch (err) {
+    window.open(img.src, '_blank', 'noopener');
+    toast('Tekan lama gambar untuk menyimpan');
+  } finally {
+    btn.disabled = false;
+    label.textContent = original;
+  }
+}
+</script>
+</body>
+</html>
